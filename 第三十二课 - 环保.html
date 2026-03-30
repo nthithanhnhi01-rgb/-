@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ vựng HSK 5 - Chủ đề Bảo vệ môi trường (环保)</title>
+    <style>
+        :root {
+            --primary-color: #2E7D32;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .vocab-word {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .vocab-pinyin {
+            font-size: 1em;
+            color: #d32f2f;
+            margin-bottom: 5px;
+        }
+
+        .vocab-hanviet {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .vocab-meaning {
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .example-container {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+            background-color: #e8f5e9;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 0 4px 4px 0;
+            padding: 0 15px;
+        }
+
+        .card.active .example-container {
+            max-height: 200px; /* Đủ lớn để chứa nội dung ví dụ */
+            opacity: 1;
+            margin-top: 15px;
+            padding: 12px 15px;
+        }
+
+        .example-label {
+            font-size: 0.8em;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .example-text {
+            font-size: 0.95em;
+            color: #2c3e50;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Từ vựng HSK 5 - Chủ đề 环保 (Bảo vệ môi trường)</h1>
+    <p class="subtitle">Nhấp vào bất kỳ thẻ từ vựng nào để xem hoặc ẩn câu ví dụ trích từ bài.</p>
+    
+    <div class="grid" id="vocabGrid">
+        </div>
+</div>
+
+<script>
+    // Dữ liệu 44 từ vựng đã được lọc trùng lặp
+    const vocabData = [
+        { word: "废气", pinyin: "fèi qì", hanviet: "Phế khí", meaning: "Khí thải", example: "废气排放的二氧化碳中，大约有 25% 被海洋吸收..." },
+        { word: "排放", pinyin: "pái fàng", hanviet: "Bài phóng", meaning: "Xả thải, thải ra", example: "废气排放的二氧化碳中，大约有 25% 被海洋吸收..." },
+        { word: "二氧化碳", pinyin: "èr yǎng huà tàn", hanviet: "Nhị dưỡng hóa thán", meaning: "Khí Cacbonic (CO2)", example: "废气排放的二氧化碳中，大约有 25% 被海洋吸收..." },
+        { word: "吸收", pinyin: "xī shōu", hanviet: "Hấp thu", meaning: "Hấp thụ", example: "大约有 25% 被海洋吸收并转化成碳酸..." },
+        { word: "酸碱度", pinyin: "suān jiǎn dù", hanviet: "Toan kiềm độ", meaning: "Độ pH, độ axit - kiềm", example: "这造成了海洋中酸碱度的改变..." },
+        { word: "海洋酸化", pinyin: "hǎi yáng suān huà", hanviet: "Hải dương toan hóa", meaning: "Sự axit hóa đại dương", example: "因而海洋酸化在影响海洋生物的同时..." },
+        { word: "生物", pinyin: "shēng wù", hanviet: "Sinh vật", meaning: "Sinh vật", example: "使贝壳类生物数量减少..." },
+        { word: "植被", pinyin: "zhí bèi", hanviet: "Thực bị", meaning: "Thảm thực vật", example: "使下层植被无法生长..." },
+        { word: "生物多样性", pinyin: "shēng wù duō yàng xìng", hanviet: "Sinh vật đa dạng tính", meaning: "Đa dạng sinh học", example: "单一的树种导致生物多样性差..." },
+        { word: "保持水土", pinyin: "bǎo chí shuǐ tǔ", hanviet: "Bảo trì thủy thổ", meaning: "Giữ đất và nước", example: "保持水土能力也不强..." },
+        { word: "病虫害", pinyin: "bìng chóng hài", hanviet: "Bệnh trùng hại", meaning: "Sâu bệnh hại", example: "如果遇到病虫害，就会大面积死亡..." },
+        { word: "生态环境", pinyin: "shēng tài huán jìng", hanviet: "Sinh thái hoàn cảnh", meaning: "Môi trường sinh thái", example: "导致生态环境迅速恶化。" },
+        { word: "恶化", pinyin: "è huà", hanviet: "Ác hóa", meaning: "Xấu đi, tồi tệ hơn", example: "导致生态环境迅速恶化。" },
+        { word: "耐干旱", pinyin: "nài gān hàn", hanviet: "Nại can hạn", meaning: "Chịu hạn tốt", example: "它的根系非常发达，极耐干旱..." },
+        { word: "防风固沙", pinyin: "fáng fēng gù shā", hanviet: "Phòng phong cố sa", meaning: "Chắn gió và cố định cát", example: "是防风固沙的优良树种。" },
+        { word: "沙漠生态", pinyin: "shā mò shēng tài", hanviet: "Sa mạc sinh thái", meaning: "Hệ sinh thái sa mạc", example: "梭梭林是保护沙漠生态的重要植被。" },
+        { word: "退化", pinyin: "tuì huà", hanviet: "Thoái hóa", meaning: "Thoái hóa, suy thoái", example: "这里的梭梭林开始大面积退化。" },
+        { word: "超载放牧", pinyin: "chāo zài fàng mù", hanviet: "Siêu tải phóng mục", meaning: "Chăn thả quá mức", example: "牧民长期超载放牧造成了梭梭林面积的减少..." },
+        { word: "砍伐", pinyin: "kǎn fá", hanviet: "Khảm phạt", meaning: "Chặt phá, đốn hạ", example: "当地人大面积砍伐梭梭林来满足冬季取暖的生活方式..." },
+        { word: "退牧还林", pinyin: "tuì mù huán lín", hanviet: "Thoái mục hoàn lâm", meaning: "Bỏ chăn thả để trồng lại rừng", example: "当地政府在实行退牧还林政策的同时..." },
+        { word: "纯净", pinyin: "chún jìng", hanviet: "Thuần tịnh", meaning: "Tinh khiết, trong lành", example: "有最干净的空气、最纯净的水..." },
+        { word: "活跃", pinyin: "huó yuè", hanviet: "Hoạt dược", meaning: "Hoạt động mạnh", example: "...以及最活跃的火山..." },
+        { word: "洁白的冰川", pinyin: "jié bái de bīng chuān", hanviet: "Khiết bạch đích băng xuyên", meaning: "Sông băng trắng muốt", example: "...以及最洁白的冰川。" },
+        { word: "风貌", pinyin: "fēng mào", hanviet: "Phong mạo", meaning: "Diện mạo, phong cảnh", example: "这里的四季更以完全不同的风貌展现在世人面前..." },
+        { word: "转化", pinyin: "zhuǎn huà", hanviet: "Chuyển hóa", meaning: "Chuyển hóa", example: "大约有 25% 被海洋吸收并转化成碳酸..." },
+        { word: "碳酸", pinyin: "tàn suān", hanviet: "Thán toan", meaning: "Axit cacbonic", example: "...转化成碳酸，这造成了海洋中酸碱度的改变..." },
+        { word: "威胁", pinyin: "wēi xié", hanviet: "Uy hiếp", meaning: "Đe dọa", example: "也严重威胁到人类的食品安全。" },
+        { word: "途径", pinyin: "tú jìng", hanviet: "Đồ kính", meaning: "Cách thức, con đường", example: "...以海洋鱼类作为摄入蛋白质的主要途径。" },
+        { word: "食品安全", pinyin: "shí pǐn ān quán", hanviet: "Thực phẩm an toàn", meaning: "An toàn thực phẩm", example: "也严重威胁到人类的食品安全。" },
+        { word: "密集", pinyin: "mì jí", hanviet: "Mật tập", meaning: "Dày đặc", example: "其年龄、高矮一致，且十分密集。" },
+        { word: "树冠层", pinyin: "shù guān céng", hanviet: "Thụ quan tằng", meaning: "Tầng tán cây", example: "密集单一的树冠层完全遮挡了阳光..." },
+        { word: "遮挡", pinyin: "zhē dǎng", hanviet: "Già đáng", meaning: "Che chắn", example: "密集单一的树冠层完全遮挡了阳光..." },
+        { word: "寄生植物", pinyin: "jì shēng zhí wù", hanviet: "Ký sinh thực vật", meaning: "Thực vật ký sinh", example: "它是生长在梭梭根部的一种寄生植物..." },
+        { word: "新型能源", pinyin: "xīn xíng néng yuán", hanviet: "Tân hình năng nguyên", meaning: "Năng lượng mới", example: "也在大力推广新型能源的普及利用..." },
+        { word: "盗挖", pinyin: "dào wā", hanviet: "Đạo oạt", meaning: "Khai thác trộm", example: "...从而吸引了大批外来人员涌入阿拉善，疯狂盗挖野生肉苁蓉。" },
+        { word: "毁坏", pinyin: "huǐ huài", hanviet: "Hủy hoại", meaning: "Tàn phá", example: "他们不仅毁坏了肉苁蓉资源..." },
+        { word: "封育", pinyin: "fēng yù", hanviet: "Phong dục", meaning: "Khoanh nuôi (rừng)", example: "现在，阿拉善已经封育梭梭林接近 200 万亩..." },
+        { word: "人工造林", pinyin: "rén gōng zào lín", hanviet: "Nhân công tạo lâm", meaning: "Trồng rừng nhân tạo", example: "...人工造林 40 万亩..." },
+        { word: "牧民", pinyin: "mù mín", hanviet: "Mục dân", meaning: "Người chăn nuôi (du mục)", example: "牧民长期超载放牧造成了梭梭林面积的减少..." },
+        { word: "煤气灶", pinyin: "méi qì zào", hanviet: "Môi khí táo", meaning: "Bếp ga", example: "现在牧民的家里都用上了煤气灶、电、太阳能。" },
+        { word: "野生", pinyin: "yě shēng", hanviet: "Dã sinh", meaning: "Hoang dã, tự nhiên", example: "这是因为野生肉苁蓉的价格近年持续走高..." },
+        { word: "防线", pinyin: "fáng xiàn", hanviet: "Phòng tuyến", meaning: "Tuyến phòng thủ (sinh thái)", example: "破坏了阿拉善的生态防线。/ 在大漠边缘重新筑起了一条绿色的生态防线。" },
+        { word: "万亩", pinyin: "wàn mǔ", hanviet: "Vạn mẫu", meaning: "Mười nghìn mẫu", example: "现在，阿拉善已经封育梭梭林接近 200 万亩，人工造林 40 万亩..." },
+        { word: "筑起", pinyin: "zhù qǐ", hanviet: "Trúc khởi", meaning: "Xây dựng nên", example: "在大漠边缘重新筑起了一条绿色的生态防线。" }
+    ];
+
+    const grid = document.getElementById('vocabGrid');
+
+    // Hàm tạo HTML cho từng thẻ card
+    function renderCards() {
+        vocabData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="vocab-word">${item.word}</div>
+                <div class="vocab-pinyin">${item.pinyin}</div>
+                <div class="vocab-hanviet">[ ${item.hanviet} ]</div>
+                <div class="vocab-meaning">${item.meaning}</div>
+                
+                <div class="example-container">
+                    <span class="example-label">Câu ví dụ:</span>
+                    <span class="example-text">"${item.example}"</span>
+                </div>
+            `;
+            
+            // Lắng nghe sự kiện click để bật/tắt class 'active'
+            card.addEventListener('click', () => {
+                // Tùy chọn: Đóng các thẻ khác khi mở thẻ này (Bỏ comment 3 dòng dưới nếu muốn)
+                // document.querySelectorAll('.card.active').forEach(activeCard => {
+                //     if (activeCard !== card) activeCard.classList.remove('active');
+                // });
+                
+                card.classList.toggle('active');
+            });
+            
+            grid.appendChild(card);
+        });
+    }
+
+    // Chạy hàm khi trang web tải xong
+    document.addEventListener('DOMContentLoaded', renderCards);
+</script>
+
+</body>
+</html>
